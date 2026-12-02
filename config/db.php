@@ -1,5 +1,7 @@
 <?php
 // config/db.php
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
  $host = 'localhost';
  $db_name = 'gym_db'; // Your database name
@@ -17,6 +19,7 @@
 try {
     $pdo = new PDO($dsn, $username, $password, $options);
 } catch (\PDOException $e) {
-    throw new \PDOException($e->getMessage(), (int)$e->getCode());
+    error_log('Database connection failed (SQLSTATE ' . $e->getCode() . ')');
+    http_response_code(500);
+    exit('Database connection error. Please try again later.');
 }
-?>

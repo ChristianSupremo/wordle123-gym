@@ -181,7 +181,7 @@ document.addEventListener('mouseup', function(event) {
 document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         const modal = document.getElementById('membershipEditModal');
-        if (modal.classList.contains('show')) {
+        if (modal && modal.classList.contains('show')) {
             closeMembershipEditModal();
         }
     }

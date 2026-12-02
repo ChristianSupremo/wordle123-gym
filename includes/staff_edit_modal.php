@@ -67,6 +67,7 @@
                                            class="form-control-modern" 
                                            name="first_name" 
                                            id="edit_first_name"
+                                           autocomplete="given-name"
                                            required>
                                 </div>
 
@@ -78,6 +79,7 @@
                                            class="form-control-modern" 
                                            name="last_name" 
                                            id="edit_last_name"
+                                           autocomplete="family-name"
                                            required>
                                 </div>
 
@@ -89,6 +91,7 @@
                                            class="form-control-modern" 
                                            name="email" 
                                            id="edit_email"
+                                           autocomplete="email"
                                            required>
                                 </div>
 
@@ -98,6 +101,7 @@
                                            class="form-control-modern" 
                                            name="phone" 
                                            id="edit_phone"
+                                           autocomplete="tel"
                                            placeholder="09XX XXX XXXX">
                                 </div>
                             </div>
@@ -115,6 +119,7 @@
                                            class="form-control-modern" 
                                            name="username" 
                                            id="edit_username"
+                                           autocomplete="username"
                                            required>
                                 </div>
 
@@ -127,6 +132,7 @@
                                                class="form-control-modern" 
                                                name="password" 
                                                id="edit_staff_password"
+                                               autocomplete="new-password"
                                                placeholder="Leave blank to keep current">
                                         <button type="button" 
                                                 class="password-toggle-btn" 

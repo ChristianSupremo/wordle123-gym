@@ -57,7 +57,7 @@
                                 </div>
 
                                 <div class="form-group-modern">
-                                    <label for="edit_plan_id" class="form-label-modern">
+                                    <label for="edit_plan_search" class="form-label-modern">
                                         <i class="bi bi-tag"></i> Plan
                                         <span class="required">*</span>
                                     </label>

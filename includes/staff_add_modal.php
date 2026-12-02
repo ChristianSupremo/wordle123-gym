@@ -55,6 +55,7 @@
                                 <input type="text" 
                                        class="form-control-modern" 
                                        name="first_name" 
+                                       autocomplete="given-name"
                                        required>
                             </div>
 
@@ -65,6 +66,7 @@
                                 <input type="text" 
                                        class="form-control-modern" 
                                        name="last_name" 
+                                       autocomplete="family-name"
                                        required>
                             </div>
 
@@ -75,6 +77,7 @@
                                 <input type="email" 
                                        class="form-control-modern" 
                                        name="email" 
+                                       autocomplete="email"
                                        required>
                             </div>
 
@@ -83,6 +86,7 @@
                                 <input type="text" 
                                        class="form-control-modern" 
                                        name="phone" 
+                                       autocomplete="tel"
                                        placeholder="09XX XXX XXXX">
                             </div>
                         </div>
@@ -99,6 +103,7 @@
                                 <input type="text" 
                                        class="form-control-modern" 
                                        name="username" 
+                                       autocomplete="username"
                                        required>
                             </div>
 
@@ -112,6 +117,7 @@
                                         class="form-control-modern" 
                                         name="password" 
                                         id="add_staff_password"
+                                        autocomplete="new-password"
                                         required>
 
                                     <button type="button" 

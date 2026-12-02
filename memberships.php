@@ -20,12 +20,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $member_id = $_POST['MemberID'];
     $plan_id = $_POST['PlanID'];
     $start_date = $_POST['StartDate'];
-    $status = $_POST['Status']; // user-selected (may be Cancelled, otherwise ignored)
+    $allowed_statuses = ['Active', 'Pending', 'Expired', 'Cancelled'];
+    $raw_status = $_POST['Status'] ?? 'Active';
+    $status = in_array($raw_status, $allowed_statuses, true) ? $raw_status : 'Active'; // user-selected (may be Cancelled, otherwise ignored)
     
     // NEW: Capture payment details from renewal form
     $payment_method_name = $_POST['PaymentMethod'] ?? null;
-    $reference_number = $_POST['ReferenceNumber'] ?? null;
+    $reference_number = trim((string)($_POST['ReferenceNumber'] ?? ''));
+    $reference_number = $reference_number !== '' ? $reference_number : null;
     $notes = $_POST['Notes'] ?? null;
+
+    if ($payment_method_name && strcasecmp($payment_method_name, 'GCash') === 0 && $reference_number !== null && !preg_match('/^\d{1,13}$/', $reference_number)) {
+        $_SESSION['message'] = 'GCash reference number must be digits only (up to 13 digits).';
+        $_SESSION['message_type'] = 'error';
+        header('Location: memberships.php');
+        exit;
+    }
     
     // Fetch plan details to calculate end date
     $stmt = $pdo->prepare("SELECT Duration, PlanType, Rate FROM Plan WHERE PlanID = ?");

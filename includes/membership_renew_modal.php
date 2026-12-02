@@ -23,6 +23,7 @@
                     <div id="renew-membership-form" style="display:none;">
                         <!-- CRITICAL FIX: Changed name from "renew_member_id" to just id -->
                         <input type="hidden" id="renew_member_id">
+                        <input type="hidden" name="Status" value="Active">
 
                         <!-- READ-ONLY SECTION -->
                         <div class="form-section">
@@ -32,37 +33,37 @@
                             
                             <div class="readonly-info-grid">
                                 <div class="readonly-info-item">
-                                    <label class="readonly-label">
+                                    <div class="readonly-label">
                                         <i class="bi bi-person"></i> Member Name
-                                    </label>
+                                    </div>
                                     <div class="readonly-value" id="renew_member_name"></div>
                                 </div>
 
                                 <div class="readonly-info-item">
-                                    <label class="readonly-label">
+                                    <div class="readonly-label">
                                         <i class="bi bi-tag"></i> Current Plan
-                                    </label>
+                                    </div>
                                     <div class="readonly-value" id="renew_current_plan"></div>
                                 </div>
 
                                 <div class="readonly-info-item">
-                                    <label class="readonly-label">
+                                    <div class="readonly-label">
                                         <i class="bi bi-calendar-x"></i> Current End Date
-                                    </label>
+                                    </div>
                                     <div class="readonly-value" id="renew_current_end_date"></div>
                                 </div>
 
                                 <div class="readonly-info-item">
-                                    <label class="readonly-label">
+                                    <div class="readonly-label">
                                         <i class="bi bi-calendar-event"></i> Computed New End Date
-                                    </label>
+                                    </div>
                                     <div class="readonly-value" id="renew_computed_end_date">Will be calculated</div>
                                 </div>
 
                                 <div class="readonly-info-item">
-                                    <label class="readonly-label">
+                                    <div class="readonly-label">
                                         <i class="bi bi-cash"></i> Plan Rate
-                                    </label>
+                                    </div>
                                     <div class="readonly-value" id="renew_plan_rate"></div>
                                 </div>
                             </div>
@@ -111,13 +112,14 @@
                                     </select>
                                 </div>
 
-                                <div class="form-group-modern" id="renew_reference_group" style="display:none;">
+                                <div class="form-group-modern" id="renew_reference_group">
                                     <label for="renew_reference_number" class="form-label-modern">
                                         <i class="bi bi-hash"></i> Reference Number
-                                        <span class="required">*</span>
+                                        <span class="required" id="renew_reference_required" style="display:none;">*</span>
                                     </label>
                                     <input type="text" class="form-control-modern" id="renew_reference_number" 
-                                           name="ReferenceNumber" placeholder="Enter reference number">
+                                           name="ReferenceNumber" maxlength="13" autocomplete="off"
+                                           placeholder="Optional (required for GCash)">
                                 </div>
 
                                 <div class="form-group-modern full-width">

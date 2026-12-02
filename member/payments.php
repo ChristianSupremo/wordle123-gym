@@ -22,8 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$membershipId || $membershipId < 1) {
             throw new RuntimeException('Choose a valid membership.');
         }
-        if ($referenceNumber === '' || mb_strlen($referenceNumber) > 100) {
-            throw new RuntimeException('Enter a valid GCash reference number (up to 100 characters).');
+        if (!preg_match('/^\d{1,13}$/', $referenceNumber)) {
+            throw new RuntimeException('Enter a valid GCash reference number (digits only, up to 13 digits).');
         }
         if (!is_numeric($amountRaw) || (float) $amountRaw <= 0 || (float) $amountRaw > 9999999.99) {
             throw new RuntimeException('Enter an amount greater than ₱0.00.');
@@ -194,7 +194,7 @@ include __DIR__ . '/includes/member_header.php';
                             </div>
                             <div class="form-group-modern">
                                 <label class="form-label-modern" for="reference_number">GCash reference number</label>
-                                <input class="form-control-modern" id="reference_number" name="reference_number" type="text" maxlength="100" autocomplete="off" placeholder="e.g. 1234 567 890123" required>
+                                <input class="form-control-modern" id="reference_number" name="reference_number" type="text" maxlength="13" inputmode="numeric" pattern="[0-9]{1,13}" autocomplete="off" placeholder="e.g. 1234567890123" required>
                             </div>
                             <div class="form-group-modern full-width">
                                 <label class="form-label-modern" for="proof">Proof of payment</label>

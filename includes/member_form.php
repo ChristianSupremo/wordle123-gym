@@ -23,20 +23,20 @@
 
 <div class="form-row">
     <div class="form-group col-md-4"><label>City</label>
-        <input class="form-control" name="City" value="<?= $member['City'] ?>">
+        <input class="form-control" name="City" value="<?= htmlspecialchars($member['City'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
     <div class="form-group col-md-4"><label>Province</label>
-        <input class="form-control" name="Province" value="<?= $member['Province'] ?>">
+        <input class="form-control" name="Province" value="<?= htmlspecialchars($member['Province'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
     <div class="form-group col-md-4"><label>Zipcode</label>
-        <input class="form-control" name="Zipcode" value="<?= $member['Zipcode'] ?>">
+        <input class="form-control" name="Zipcode" value="<?= htmlspecialchars($member['Zipcode'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
 </div>
 
 <div class="form-row">
     <div class="form-group col-md-6">
         <label>Date of Birth</label>
-        <input type="date" class="form-control" name="DateOfBirth" value="<?= $member['DateOfBirth'] ?>">
+        <input type="date" class="form-control" name="DateOfBirth" value="<?= htmlspecialchars($member['DateOfBirth'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
     <div class="form-group col-md-6">
         <label>Gender</label>
@@ -51,12 +51,12 @@
 <div class="form-row">
     <div class="form-group col-md-6">
         <label>Phone Number</label>
-        <input class="form-control" name="PhoneNo" value="<?= $member['PhoneNo'] ?>">
+        <input class="form-control" name="PhoneNo" value="<?= htmlspecialchars($member['PhoneNo'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
     <div class="form-group col-md-6">
         <label>Email</label>
         <input type="email" class="form-control" name="Email"
-               value="<?= $member['Email'] ?>" required>
+               value="<?= htmlspecialchars($member['Email'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
     </div>
 </div>
 
@@ -64,12 +64,12 @@
     <div class="form-group col-md-6">
         <label>Emergency Contact Name</label>
         <input class="form-control" name="EmergencyContactName"
-               value="<?= $member['EmergencyContactName'] ?>">
+               value="<?= htmlspecialchars($member['EmergencyContactName'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
     <div class="form-group col-md-6">
         <label>Emergency Contact Number</label>
         <input class="form-control" name="EmergencyContactNumber"
-               value="<?= $member['EmergencyContactNumber'] ?>">
+               value="<?= htmlspecialchars($member['EmergencyContactNumber'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     </div>
 </div>
 

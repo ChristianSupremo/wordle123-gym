@@ -289,23 +289,33 @@ document.addEventListener('mousedown', function(event) {
 
 // Switch tabs function
 function switchTab(event, tabId) {
-    event.preventDefault();
-    
+    if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+    }
+
     // Remove active from all tabs
     document.querySelectorAll('.tab-link-modern').forEach(tab => {
         tab.classList.remove('active');
     });
-    
+
     // Remove active from all panes
     document.querySelectorAll('.tab-pane-modern').forEach(pane => {
         pane.classList.remove('active');
     });
-    
-    // Add active to clicked tab
-    event.target.closest('.tab-link-modern').classList.add('active');
-    
+
+    // Add active to clicked tab or matching tab by data-tab
+    const activeTab = (event && event.target && typeof event.target.closest === 'function'
+        ? event.target.closest('.tab-link-modern')
+        : null) || document.querySelector(`#memberViewModal .tab-link-modern[data-tab="${tabId}"]`);
+    if (activeTab) {
+        activeTab.classList.add('active');
+    }
+
     // Show corresponding pane
-    document.getElementById(tabId).classList.add('active');
+    const targetPane = document.getElementById(tabId);
+    if (targetPane) {
+        targetPane.classList.add('active');
+    }
 }
 
 // Close modal on Escape key

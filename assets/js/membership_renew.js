@@ -40,9 +40,12 @@ function renewMembership(membershipId) {
 
                 // Reset fields
                 document.getElementById('renew_payment_method').value = '';
-                document.getElementById('renew_reference_number').value = '';
+                const refInput = document.getElementById('renew_reference_number');
+                refInput.value = '';
+                refInput.required = false;
+                const refRequired = document.getElementById('renew_reference_required');
+                if (refRequired) refRequired.style.display = 'none';
                 document.getElementById('renew_notes').value = '';
-                document.getElementById('renew_reference_group').style.display = 'none';
 
                 calculateRenewEndDate();
             } else {
@@ -107,16 +110,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Payment method logic
     document.getElementById('renew_payment_method').addEventListener('change', function () {
-        const group = document.getElementById('renew_reference_group');
         const input = document.getElementById('renew_reference_number');
+        const requiredIndicator = document.getElementById('renew_reference_required');
+        const isGCash = this.value === 'GCash';
 
-        if (this.value === 'GCash') {
-            group.style.display = 'block';
-            input.required = true;
-        } else {
-            group.style.display = 'none';
-            input.required = false;
-            input.value = '';
+        input.required = isGCash;
+        if (requiredIndicator) {
+            requiredIndicator.style.display = isGCash ? 'inline' : 'none';
         }
     });
 
