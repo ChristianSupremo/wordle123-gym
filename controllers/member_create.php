@@ -35,6 +35,12 @@ try {
         exit;
     }
 
+    // Validate phone number: exactly 11 digits
+    if (!preg_match('/^\d{11}$/', $phone_no)) {
+        echo json_encode(['success' => false, 'message' => 'Phone number must be exactly 11 digits']);
+        exit;
+    }
+
     // Validate email format
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         echo json_encode(['success' => false, 'message' => 'Invalid email format']);

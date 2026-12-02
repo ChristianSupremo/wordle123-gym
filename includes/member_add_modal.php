@@ -53,7 +53,7 @@
                                         <i class="bi bi-telephone"></i> Phone Number
                                         <span class="required">*</span>
                                     </label>
-                                    <input type="text" class="form-control-modern" id="add_phone" name="phone_no" required placeholder="09123456789">
+                                    <input type="text" class="form-control-modern" id="add_phone" name="phone_no" required placeholder="09123456789" maxlength="11" inputmode="numeric" pattern="\d{11}" title="Enter an 11-digit phone number">
                                 </div>
 
                                 <div class="form-group-modern">

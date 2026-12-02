@@ -67,7 +67,7 @@ function toggleReferenceField(paymentMethodSelectId, referenceGroupId, reference
     const requiresReference = ['GCash', 'Bank Transfer', 'Credit Card', 'Debit Card'];
     
     if (requiresReference.includes(methodName)) {
-        referenceGroup.style.display = 'block';
+        referenceGroup.style.display = 'flex';
         referenceInput.required = true;
         if (referenceRequired) referenceRequired.style.display = 'inline';
     } else {

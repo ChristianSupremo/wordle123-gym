@@ -14,7 +14,7 @@
     <!-- <?php if (basename($_SERVER['PHP_SELF']) == 'memberships.php'): ?>
         <script src="assets/js/membership_page.js"></script>
     <?php endif; ?> -->
-    <script src="assets/js/payment_modals.js"></script>
+    <script src="assets/js/payment_modals.js?v=<?= filemtime(__DIR__ . '/../assets/js/payment_modals.js') ?>"></script>
     <script src="assets/js/capslock_detector.js"></script>
 
     <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success'] === true): ?>

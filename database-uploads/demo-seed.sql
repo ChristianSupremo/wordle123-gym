@@ -50,11 +50,10 @@ INSERT INTO `plan` (`PlanID`, `PlanName`, `Description`, `PlanType`, `Duration`,
 (3, 'Premium 3 Months', 'Quarterly unlimited gym access with complimentary locker use', 'Months', 3, 2100.00, 1),
 (4, 'Annual VIP', '12-month all-access VIP membership with priority locker and assessment', 'Months', 12, 7200.00, 1);
 
--- Payment Methods
+-- Payment Methods (Card removed; only Cash and GCash are supported)
 INSERT INTO `paymentmethods` (`PaymentMethodID`, `MethodName`, `IsActive`, `Description`) VALUES
 (1, 'Cash', 1, 'Over-the-counter cash payment'),
-(2, 'GCash', 1, 'Mobile wallet transfer via GCash'),
-(3, 'Card', 1, 'Debit or credit card terminal payment');
+(2, 'GCash', 1, 'Mobile wallet transfer via GCash');
 
 -- GCash Payment Settings (Singleton SettingsID = 1)
 INSERT INTO `gcashpaymentsettings` (`SettingsID`, `RecipientName`, `MobileNumber`, `Instructions`, `UpdatedAt`) VALUES
@@ -126,10 +125,10 @@ INSERT INTO `agreement` (`AgreementID`, `MemberID`, `MembershipID`, `AgreementDa
 INSERT INTO `payment` (`PaymentID`, `MembershipID`, `PaymentMethodID`, `StaffID`, `PaymentDate`, `AmountPaid`, `ReferenceNumber`, `PaymentStatus`, `Remarks`) VALUES
 (1,  1, 1, 1, DATE_SUB(NOW(), INTERVAL 180 DAY),  800.00, NULL,            'Completed', 'Initial 1-month walk-in cash payment'),
 (2,  3, 2, 2, DATE_SUB(NOW(), INTERVAL 140 DAY),  800.00, '1001234567890', 'Completed', 'Initial GCash payment'),
-(3,  6, 3, 2, DATE_SUB(NOW(), INTERVAL 86 DAY),  2100.00, 'CARD-884210',   'Completed', 'Quarterly plan via debit card'),
+(3,  6, 1, 2, DATE_SUB(NOW(), INTERVAL 86 DAY),  2100.00, NULL,            'Completed', 'Quarterly plan via cash'),
 (4,  7, 1, 3, DATE_SUB(NOW(), INTERVAL 42 DAY),   800.00, NULL,            'Completed', 'Walk-in cash payment'),
 (5,  2, 2, 1, DATE_SUB(NOW(), INTERVAL 15 DAY),  7200.00, '2001987654321', 'Completed', 'Annual VIP renewal via GCash'),
-(6,  4, 3, 2, DATE_SUB(NOW(), INTERVAL 10 DAY),  2100.00, 'CARD-991045',   'Completed', 'Premium 3-month renewal via card'),
+(6,  4, 1, 2, DATE_SUB(NOW(), INTERVAL 10 DAY),  2100.00, NULL,            'Completed', 'Premium 3-month renewal via cash'),
 (7,  5, 1, 3, DATE_SUB(NOW(), INTERVAL 10 DAY),   800.00, NULL,            'Completed', 'Standard 1-month cash payment'),
 (8,  8, 2, 1, DATE_SUB(NOW(), INTERVAL 5 DAY),    800.00, '3001122334455', 'Completed', 'New member GCash payment'),
 (9,  2, 1, 3, DATE_SUB(NOW(), INTERVAL 3 DAY),    150.00, NULL,            'Completed', 'Guest day pass add-on'),

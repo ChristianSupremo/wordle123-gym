@@ -109,9 +109,9 @@
                                         <i class="bi bi-hash"></i> Reference Number
                                         <span class="required" id="edit_reference_required">*</span>
                                     </label>
-                                    <input type="text" class="form-control-modern" 
-                                           id="edit_payment_reference" name="ReferenceNumber" 
-                                           placeholder="Enter reference number">
+                                    <input type="text" class="form-control-modern"
+                                           id="edit_payment_reference" name="ReferenceNumber"
+                                           placeholder="Enter reference number" maxlength="13" inputmode="numeric" pattern="\d{1,13}">
                                 </div>
 
                                 <div class="form-group-modern full-width">

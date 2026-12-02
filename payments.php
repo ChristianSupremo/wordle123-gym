@@ -26,7 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $membership_id = $_POST['MembershipID'] ?? null;
         $payment_method_id = $_POST['PaymentMethod'] ?? null;
         $amount_paid = $_POST['AmountPaid'] ?? null;
-        $reference_number = $_POST['ReferenceNumber'] ?? null;
+        $reference_number = trim((string) ($_POST['ReferenceNumber'] ?? ''));
+        $reference_number = $reference_number === '' ? null : $reference_number;
         $remarks = $_POST['Remarks'] ?? null;
         $payment_status = $_POST['PaymentStatus'] ?? 'Completed';
         $staff_id = $_SESSION['staff_id'];
@@ -36,6 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         if (!in_array($payment_status, ['Pending', 'Completed', 'Failed', 'Refunded'], true)) {
             $fail(422, 'Choose a valid payment status.');
+        }
+        if ($reference_number !== null && !preg_match('/^\d{1,13}$/', $reference_number)) {
+            $fail(422, 'Reference number must be 1 to 13 digits.');
         }
         $stmt = $pdo->prepare("SELECT 1 FROM PaymentMethods WHERE PaymentMethodID = ?");
         $stmt->execute([$payment_method_id]);
